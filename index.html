@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MrLoaded.lol</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      background: radial-gradient(circle at top, #0d1018 0, #020308 55%, #000000 100%);
+      overflow: hidden;
+    }
+
+    /* Hide selection */
+    ::selection {
+      background: transparent;
+    }
+
+    ::-moz-selection {
+      background: transparent;
+    }
+
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background-image: url("https://image2url.com/r2/default/images/1773537189671-91265b5b-a4b3-46ee-87a4-c4eb98bf1ebd.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.2) blur(3px);
+      transform: scale(1.05);
+      z-index: -3;
+    }
+
+    /* [ALL PREVIOUS STYLES REMAIN THE SAME - just adding protection] */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(0, 255, 135, 0.35), transparent 55%),
+                  radial-gradient(circle at bottom, rgba(0, 180, 255, 0.25), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      z-index: -2;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.85));
+      z-index: -1;
+    }
+
+    .money {
+      position: fixed;
+      top: -10vh;
+      width: 80px;
+      height: 40px;
+      background-image: linear-gradient(135deg, #00ff88, #b6ff4d);
+      border-radius: 6px;
+      box-shadow: 0 0 20px rgba(0, 255, 135, 0.5);
+      opacity: 0.9;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.9));
+    }
+
+    .money::before {
+      content: "$";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #073b2c;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes fall {
+      0% { transform: translate3d(var(--x-start), -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translate3d(var(--x-end), 110vh, 0) rotate(420deg); opacity: 0; }
+    }
+
+    /* [ALL OTHER STYLES FROM PREVIOUS VERSION - keeping layout intact] */
+    .wrapper { position: relative; min-height: 100vh; padding: 40px 20px; display: flex; align-items: center; justify-content: center; }
+    .card { width: 100%; max-width: 980px; background: rgba(6, 10, 20, 0.85); border-radius: 28px; border: 1px solid rgba(0, 255, 135, 0.3); box-shadow: 0 0 45px rgba(0, 255, 135, 0.4), 0 25px 80px rgba(0, 0, 0, 0.95); backdrop-filter: blur(20px); display: grid; grid-template-columns: 280px 1fr; overflow: hidden; }
+    @media (max-width: 720px) { .card { grid-template-columns: 1fr; } }
+    .left { position: relative; padding: 32px 26px; display: flex; flex-direction: column; align-items: center; gap: 18px; background: radial-gradient(circle at top, rgba(0, 255, 135, 0.12), transparent 65%); border-right: 1px solid rgba(255, 255, 255, 0.06); }
+    .avatar-wrap { position: relative; width: 160px; height: 160px; border-radius: 50%; padding: 4px; background: conic-gradient(from 140deg, #00ff88, #00d0ff, #8a2be2, #00ff88); box-shadow: 0 0 30px rgba(0, 255, 135, 0.9); }
+    .avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid #05070f; }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
+    .status-pill { position: absolute; bottom: 10px; right: 6px; padding: 6px 10px; border-radius: 99px; background: rgba(6, 255, 150, 0.16); border: 1px solid rgba(0, 255, 135, 0.7); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 10px #00ff88; }
+    .username { font-size: 1.9rem; font-weight: 800; letter-spacing: 0.03em; display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .username span { background: linear-gradient(120deg, #00ff88, #00d0ff); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 16px rgba(0, 255, 135, 0.7); }
+    .tagline { font-size: 0.9rem; color: rgba(220, 255, 240, 0.85); text-align: center; line-height: 1.6; margin-top: 4px; }
+    .metrics { display: flex; gap: 10px; margin-top: 10px; }
+    .metric { flex: 1; padding: 10px 12px; border-radius: 14px; background: radial-gradient(circle at top, rgba(0, 255, 135, 0.16), rgba(0, 0, 0, 0.4)); border: 1px solid rgba(0, 255, 135, 0.3); font-size: 0.8rem; }
+    .metric-label { text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 4px; }
+    .metric-value { font-size: 1.05rem; font-weight: 700; }
+    .right { padding: 30px 30px 26px 26px; position: relative; display: flex; flex-direction: column; gap: 16px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .alhamdulillah { font-family: "Scheherazade New", "Amiri", serif; font-size: 1.25rem; letter-spacing: 0.04em; color: #f9f9f9; background: linear-gradient(120deg, #ffffff, #d1fff0); -webkit-background-clip: text; background-clip: text; text-fill-color: transparent; }
+    .alham-sub { font-size: 0.75rem; color: rgba(220, 255, 240, 0.85); opacity: 0.85; margin-top: 4px; }
+    .domain-badge { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(0, 255, 135, 0.7); background: radial-gradient(circle at top left, rgba(0, 255, 135, 0.15), rgba(0, 0, 0, 0.8)); font-size: 0.8rem; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 10px #00ff88; }
+    .bio { line-height: 1.7; font-size: 0.92rem; color: rgba(230, 255, 245, 0.9); max-width: 540px; }
+    .bio-strong { color: #00ffb3; font-weight: 600; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+    .btn { padding: 10px 16px; border-radius: 999px; font-size: 0.9rem; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+    .btn-primary { background: linear-gradient(135deg, #00ff88, #00c3ff); color: #041015; box-shadow: 0 0 20px rgba(0, 255, 135, 0.5); font-weight: 600; }
+    .btn-secondary { background: rgba(8, 18, 32, 0.9); color: #ebfff9; border-color: rgba(0, 255, 135, 0.35); }
+    .btn:hover { transform: translateY(-1.5px); box-shadow: 0 12px 25px rgba(0, 0, 0, 0.7); }
+    .links-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 720px) { .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .link-tile { padding: 10px 11px; border-radius: 16px; background: rgba(5, 12, 24, 0.9); border: 1px solid rgba(100, 255, 210, 0.2); font-size: 0.82rem; display: flex; flex-direction: column; gap: 4px; cursor: pointer; position: relative; overflow: hidden; }
+    .link-tile::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(0, 255, 135, 0.12), transparent 55%); opacity: 0; transition: opacity 0.2s ease; }
+    .link-tile:hover::after { opacity: 1; }
+    .link-label { opacity: 0.7; }
+    .link-main { font-weight: 600; font-size: 0.85rem; }
+    .trading-section { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; gap: 10px; }
+    .trading-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(210, 240, 230, 0.8); }
+    .trading-header span:nth-child(1) { color: #9dffe1; }
+    .trading-stats { display: flex; gap: 10px; font-size: 0.8rem; }
+    .stat-chip { flex: 1; padding: 8px 10px; border-radius: 999px; background: rgba(5, 14, 26, 0.95); border: 1px solid rgba(0, 255, 135, 0.25); display: flex; justify-content: space-between; align-items: center; }
+    .stat-chip.win { border-color: rgba(0, 255, 135, 0.7); color: #aaffd4; }
+    .stat-chip.loss { border-color: rgba(255, 80, 80, 0.7); color: #ffb3b3; }
+    .stat-label { opacity: 0.8; }
+    .stat-value { font-weight: 600; }
+    .mini-chart { width: 100%; height: 80px; border-radius: 16px; background: radial-gradient(circle at top, rgba(0, 255, 135, 0.15), rgba(0, 0, 0, 0.9)); border: 1px solid rgba(0, 255, 135, 0.35); position: relative; overflow: hidden; padding: 8px 10px; }
+    .mini-chart-grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to top, rgba(255, 255, 255, 0.04) 1px, transparent 1px); background-size: 20px 20px; opacity: 0.5; }
+    .mini-chart-line { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .mini-chart-line svg { width: 100%; height: 100%; filter: drop-shadow(0 0 6px rgba(0, 255, 135, 0.8)); }
+    .mini-chart-badge { position: absolute; bottom: 6px; right: 10px; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(0, 255, 135, 0.6); color: #afffe0; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: rgba(200, 230, 220, 0.8); margin-top: 4px; }
+    .badge-pro { padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; opacity: 0.9; }
+  </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+  <!-- ANTI-INSPECT PROTECTION -->
+  <script>
+    // Your custom message
+    const mrLoadedMsg = "wel well well buddy your gonna have to buy it from me if u want one for your self :)";
+
+    // Block right click
+    document.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      alert(mrLoadedMsg);
+    });
+
+    // Block inspect keys (F12, Ctrl+Shift+I/J/C/U, Ctrl+U)
+    document.addEventListener('keydown', e => {
+      const key = e.key.toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      
+      if (e.key === 'F12' || 
+          (ctrl && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+          (ctrl && key === 'u') ||
+          (ctrl && e.shiftKey && key === 'i')) {
+        e.preventDefault();
+        e.stopPropagation();
+        alert(mrLoadedMsg);
+        return false;
+      }
+    }, true);
+
+    // Block devtools detection (iframe trick)
+    (function() {
+      setInterval(() => {
+        if (window.outerHeight - window.innerHeight > 200 || window.outerWidth - window.innerWidth > 200) {
+          alert(mrLoadedMsg);
+          document.body.innerHTML = '<h1 style="text-align:center;padding-top:200px;font-size:3rem;color:#00ff88;">' + mrLoadedMsg + '</h1>';
+        }
+      }, 1000);
+    })();
+
+    // Block text selection and drag
+    document.addEventListener('selectstart', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+
+    // Obfuscate source a bit
+    Object.defineProperty(document, 'documentElement', {
+      value: document.documentElement,
+      writable: false,
+      configurable: false
+    });
+  </script>
+
+  <!-- ALL YOUR ORIGINAL CONTENT -->
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-gradient"></div>
+
+  <div class="money" style="--x-start:-10vw; --x-end:-15vw; animation-duration:9s; animation-delay:0s;"></div>
+  <div class="money" style="--x-start:0vw; --x-end:-5vw; animation-duration:10s; animation-delay:1.2s;"></div>
+  <div class="money" style="--x-start:15vw; --x-end:10vw; animation-duration:8.5s; animation-delay:0.6s;"></div>
+  <div class="money" style="--x-start:30vw; --x-end:25vw; animation-duration:11s; animation-delay:2s;"></div>
+  <div class="money" style="--x-start:45vw; --x-end:40vw; animation-duration:9.5s; animation-delay:1.6s;"></div>
+  <div class="money" style="--x-start:60vw; --x-end:55vw; animation-duration:10.5s; animation-delay:0.9s;"></div>
+  <div class="money" style="--x-start:75vw; --x-end:70vw; animation-duration:8.8s; animation-delay:1.8s;"></div>
+  <div class="money" style="--x-start:90vw; --x-end:85vw; animation-duration:12s; animation-delay:0.3s;"></div>
+
+  <div class="wrapper">
+    <main class="card">
+      <section class="left">
+        <div class="avatar-wrap">
+          <div class="avatar-inner">
+            <img src="https://image2url.com/r2/default/images/1773537156421-50bc8560-5f22-4b49-99c7-94a06486597c.jpg" alt="MrLoaded Profile Picture" />
+          </div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Money mode</span>
+          </div>
+        </div>
+
+        <div class="username">
+          <span>@MrLoaded</span>
+        </div>
+
+        <p class="tagline">
+          Turning late‑night ideas into real‑world cash flows.  
+          High‑risk plays, clean execution, no wasted motion.
+        </p>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Monthly volume</div>
+            <div class="metric-value">$5,000+</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Active plays</div>
+            <div class="metric-value">24/7</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="top-row">
+          <div>
+            <div class="alhamdulillah">الحمد لله</div>
+            <div class="alham-sub">All praise is due to Allah — every win, every loss, every lesson.</div>
+          </div>
+          <div class="domain-badge">
+            <span class="dot-green"></span>
+            <span>MrLoaded.lol</span>
+          </div>
+        </div>
+
+        <p class="bio">
+          Built for people who care more about <span class="bio-strong">results</span> than flexing.  
+          Trades, side hustles, digital plays, and systems that print while you sleep —
+          filtered, tested, and presented with zero fluff.
+        </p>
+
+        <div class="buttons">
+          <a href="https://loadedpluhh.github.io/index/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            💸 Support / Donate
+          </a>
+          <a href="https://discord.gg/Vn7NzvJpku" class="btn btn-secondary">
+            🟣 Join the Discord
+          </a>
+        </div>
+
+        <div class="links-grid">
+          <div class="link-tile"> <span class="link-label">Main stack</span> <span class="link-main">All income streams</span> </div>
+          <div class="link-tile"> <span class="link-label">Live updates</span> <span class="link-main">Discord / Telegram</span> </div>
+          <div class="link-tile"> <span class="link-label">Content</span> <span class="link-main">YouTube / TikTok</span> </div>
+          <div class="link-tile"> <span class="link-label">Blue‑chip</span> <span class="link-main">Long‑term portfolio</span> </div>
+          <div class="link-tile"> <span class="link-label">Playbook</span> <span class="link-main">Automation & systems</span> </div>
+          <div class="link-tile"> <span class="link-label">Support the grind</span> <span class="link-main">Tips / donations</span> </div>
+        </div>
+
+        <div class="trading-section">
+          <div class="trading-header">
+            <span>MrLoaded trading journal</span>
+            <span>Last 7 sessions</span>
+          </div>
+
+          <div class="trading-stats">
+            <div class="stat-chip win">
+              <span class="stat-label">Wins</span>
+              <span class="stat-value">18</span>
+            </div>
+            <div class="stat-chip loss">
+              <span class="stat-label">Losses</span>
+              <span class="stat-value">3</span>
+            </div>
+            <div class="stat-chip win">
+              <span class="stat-label">Win rate</span>
+              <span class="stat-value">85%</span>
+            </div>
+          </div>
+
+          <div class="mini-chart">
+            <div class="mini-chart-grid"></div>
+            <div class="mini-chart-line">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <polyline points="0,32 10,30 20,28 30,26 40,24 50,26 60,20 70,16 80,12 90,10 100,8" fill="none" stroke="#00ff99" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="0,35 100,35" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+            <div class="mini-chart-badge">+XX,XXX realised · clean risk</div>
+          </div>
+        </div>
+
+        <div class="footer-row">
+          <span>Guided by faith, executed with discipline, documented in real time.</span>
+          <span class="badge-pro">ULTRA CLEAN</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
